@@ -46,7 +46,7 @@ flowchart LR
 
 ## One record, start to finish
 
-This is record `SRC-0005` from the default sample, using the rule-based plan:
+This is record `SRC-0005` from the default sample, using an unedited plan. Only some of its fields are shown:
 
 | Source column | Source value | Conversion | Target field | Result |
 |---|---|---|---|---|
@@ -61,7 +61,18 @@ Other records cannot be converted. `SRC-0023` has the age `forty`, which is not 
 
 ## Setup
 
-You need Python 3.11 or later and Node.js 22.12 or later. The commands are for Windows PowerShell; on macOS or Linux use `python3 -m venv .venv`, `.venv/bin/python`.
+You need Git, Python 3.11 or later and Node.js 22.12 or later. An internet connection is needed only to download the project and its packages.
+
+The commands are for Windows PowerShell. On macOS or Linux, use `python3` instead of `py`, and `.venv/bin/python` instead of `.venv\Scripts\python`.
+
+**Download the project**
+
+```powershell
+git clone https://github.com/ChetanMidde/Agentic-Data-Migration-Planner-and-Reconciliation-Workbench.git
+cd Agentic-Data-Migration-Planner-and-Reconciliation-Workbench
+```
+
+Open two terminals in this folder.
 
 **Terminal 1, backend**
 
@@ -80,7 +91,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. The database is created and filled on first start.
+Keep both terminals open and go to http://localhost:5173. The database is created and filled on first start. To stop the app, press Ctrl+C in each terminal.
 
 ### Settings
 
@@ -287,7 +298,13 @@ backend/
     seed.py          Loading and resetting data
     config.py        File locations and limits
     web.py           Serves the built interface
-    agent/           Planner tools, trained model, training script, rules
+    agent/
+      service.py         Runs a planner and saves its plan
+      tools.py           The seven tools a planner may use
+      model.py           Recognises columns with the trained model
+      column_model.json  The trained model
+      training.py        Trains the model and measures its accuracy
+      rules.py           Name list, conversions, risks and questions
   data/              CSV files; the database is created here
   tests/
 frontend/
@@ -352,7 +369,18 @@ cd backend
 .venv\Scripts\python -m pytest
 ```
 
-The tests use temporary databases, so they do not touch your data.
+The 97 tests use temporary databases, so they do not touch your data.
+
+| File | What it covers |
+|---|---|
+| `test_migration.py` | Approval, dry run, execution, retry, crash recovery, reconciliation, rollback |
+| `test_engine.py` | The nine conversions, validation and duplicate rules |
+| `test_agent.py` | Trained model, planner tools, offline use, no keys or passwords |
+| `test_datasets.py` | CSV uploads and bad files |
+| `test_samples.py` | Every sample dataset, from plan to rollback |
+| `test_web.py` | Health check and serving the interface |
+
+The main requirements and the tests that prove them:
 
 | Requirement | Test |
 |---|---|
