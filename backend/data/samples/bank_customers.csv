@@ -1,0 +1,151 @@
+Client ID;First Name;Surname;E-mail;Telephone;Date of Joining;Country;Pin Code;Status;Branch
+30001;Diya;Verma;Diya.Verma.30001@bank.example.com;+1-555-186-6915;03/04/2023;DE;33075;Pending;Harbour
+30002;Abena;Walker;Abena.Walker.30002@bank.example.com;+1-555-541-7447;04/03/2019;FR;58407;Pending;Main Street
+30003;Lucia;Rahman;Lucia.Rahman.30003@bank.example.com;+1-555-426-7226;31/12/2024;fr;21659;Pending;Main Street
+30004;Arjun;Walker;Arjun.Walker.30004@bank.example.com;+1-555-432-3844;20/09/2020;FR;47245;Pending;Airport
+30005;Sakura;Berg;Sakura.Berg.30005@bank.example.com;+1-555-637-6967;22/01/2019;AU;21226;Inactive;Airport
+30006;Hugo;Khan;Hugo.Khan.30006@bank.example.com;+1-555-612-9444;03/06/2022;au;60525;active;Airport
+30007;Abena;Clarke;Abena.Clarke.30007@bank.example.com;+1-555-432-3720;02/09/2023;AU;40675;active;Airport
+30008;Freya;Hughes;Freya.Hughes.30008@bank.example.com;+1-555-600-9386;03/09/2022;SG;09979;active;Harbour
+30009;Meera;Nair;Meera.Nair.30009@bank.example.com;+1-555-688-1801;20/08/2021;ca;89553;Active;Airport
+30010;Isla;Hughes;Isla.Hughes.30010@bank.example.com;+1-555-161-7929;21/08/2015;JP;47314;ACTIVE;Main Street
+30011;Meera;Verma;Meera.Verma.30011@bank.example.com;+1-555-125-1669;09/03/2019;DE;16849;ACTIVE;Airport
+30012;Pavel;Nair;Pavel.Nair.30012@bank.example.com;+1-555-913-5060;29/05/2015;us;45215;Pending;Airport
+30013-B;Zara;Gupta;Zara.Gupta.30013@bank.example.com;+1-555-415-8350;11/02/2025;DE;99146;Inactive;Main Street
+30014;Kabir;Asante;Kabir.Asante.30014@bank.example.com;+1-555-803-6182;10/04/2015;AU;16816;Pending;Airport
+30015;Wei;Romero;Wei.Romero.30015@bank.example.com;+1-555-247-6587;08/12/2017;sg;55118;Active;Harbour
+30016;Diya;Moreau;Diya.Moreau.30016@bank.example.com;+1-555-134-3157;30/11/2016;IN;59526;ACTIVE;Main Street
+30017;Isla;Larsen;Isla.Larsen.30017@bank.example.com;+1-555-555-2205;26/11/2015;SG;30011;Pending;Harbour
+30018;Sakura;Moreau;Sakura.Moreau.30018@bank.example.com;+1-555-638-1079;26/05/2015;br;53672;ACTIVE;Main Street
+30019;Meera;Joshi;Meera.Joshi.30019@bank.example.com;+1-555-120-3977;06/03/2016;CA;03303;Pending;Airport
+30020;Lin;Boateng;Lin.Boateng.30020@bank.example.com;+1-555-489-4480;05/03/2023;BR;55884;Pending;Airport
+30021;Wei;Volkov;Wei.Volkov.30021@bank.example.com;+1-555-285-2536;08/02/2019;us;68153;Active;Harbour
+30022;Lucia;Laurent;Lucia.Laurent.30022@bank.example.com;+1-555-119-7754;06/03/2016;DE;26103;Active;Airport
+30023;Kwame;Khan;Kwame.Khan.30023@bank.example.com;+1-555-574-4411;22/01/2015;DE;03264;active;Main Street
+30024;Zara;Hughes;Zara.Hughes.30024@bank.example.com;+1-555-218-7117;11/01/2023;au;18406;active;Airport
+30025;Meera;Joshi;Meera.Joshi.30025@bank.example.com;+1-555-182-6480;18/05/2017;IN;03333;Pending;Harbour
+30026;Finn;Khan;Finn.Khan.30026@bank.example.com;+1-555-397-6858;02/08/2016;JP;35350;Inactive;Harbour
+30027;Freya;Mori;Freya.Mori.30027@bank.example.com;+1-555-603-5862;06/08/2017;gb;64166;Pending;Harbour
+30028;Abena;Larsen;Abena.Larsen.30028@bank.example.com;+1-555-186-2572;29/12/2018;GB;71568;ACTIVE;Main Street
+30029;Abena;Boateng;Abena.Boateng.30029@bank.example.com;+1-555-138-3105;19/05/2019;CA;92951;active;Harbour
+30030;Clara;;Clara.Joshi.30030@bank.example.com;+1-555-259-9861;29/01/2016;jp;67798;ACTIVE;Main Street
+30031;Amelia;Rahman;Amelia.Rahman.30031@bank.example.com;+1-555-820-4841;21/10/2024;JP;75261;ACTIVE;Harbour
+30032;Arjun;Orlov;Arjun.Orlov.30032@bank.example.com;+1-555-492-3956;20/09/2020;US;63336;active;Harbour
+30033;Freya;Mori;Freya.Mori.30033@bank.example.com;+1-555-822-8741;20/02/2021;jp;93588;Active;Airport
+30034;Abena;Kimura;Abena.Kimura.30034@bank.example.com;+1-555-750-1190;17/03/2020;FR;93367;Inactive;Main Street
+30035;Ren;Hughes;Ren.Hughes.30035@bank.example.com;+1-555-846-7320;02/12/2024;IN;51216;Pending;Harbour
+30036;Pavel;Volkov;Pavel.Volkov.30036@bank.example.com;+1-555-296-9024;04/02/2015;sg;89058;Inactive;Harbour
+30037;Pavel;Walker;Pavel.Walker.30037@bank.example.com;+1-555-578-4358;05/12/2018;US;63725;Pending;Harbour
+30038;Diego;Rahman;Diego.Rahman.30038@bank.example.com;+1-555-373-9239;23/04/2015;IN;80510;active;Airport
+30039;Abena;Boateng;Abena.Boateng.30039@bank.example.com;+1-555-906-3209;27/10/2016;au;50125;Inactive;Main Street
+30040;Clara;Liu;Clara.Liu.30040@bank.example.com;+1-555-578-1029;20/05/2015;FR;50212;Pending;Harbour
+30041;Clara;Khan;Clara.Khan.30041@bank.example.com;+1-555-764-3185;25/09/2022;FR;93306;active;Airport
+30042;Clara;Romero;Clara.Romero.30042@bank.example.com;+1-555-761-6114;23/10/2020;in;66744;ACTIVE;Harbour
+30043;Kwame;Verma;Kwame.Verma.30043@bank.example.com;+1-555-415-1671;18/02/2020;FR;30523;Pending;Main Street
+30044;Meera;Asante;Meera.Asante.30044@bank.example.com;+1-555-938-7213;25/05/2017;JP;46772;Active;Airport
+30045;Amelia;Khan;Amelia.Khan.30045@bank.example.com;+1-555-552-5783;12/01/2025;gb;94273;Inactive;Airport
+30046;Amelia;Joshi;Amelia.Joshi.30046@bank.example.com;+1-555-343-8682;09/06/2023;JP;24392;active;Main Street
+30047;Hugo;Liu;Hugo.Liu.30047@bank.example.com;+1-555-748-7193;25/01/2024;JP;36897;Pending;Harbour
+30048;Ren;Larsen;no-email;+1-555-990-5777;14/02/2019;de;51896;Inactive;Airport
+30049;Tariq;Khan;Tariq.Khan.30049@bank.example.com;+1-555-189-4054;02/04/2019;GB;03773;Active;Airport
+30050;Kabir;Berg;Kabir.Berg.30050@bank.example.com;+1-555-879-8150;31/01/2021;JP;31133;Pending;Airport
+30051;Kwame;Taylor;Kwame.Taylor.30051@bank.example.com;+1-555-468-6183;21/05/2025;au;12557;ACTIVE;Airport
+30052;Oliver;Mori;Oliver.Mori.30052@bank.example.com;+1-555-469-5098;04/11/2018;CA;32406;ACTIVE;Airport
+30053;Kwame;Orlov;Kwame.Orlov.30053@bank.example.com;+1-555-163-3359;16/07/2024;IN;56431;Inactive;Airport
+30054;Wei;Volkov;Wei.Volkov.30054@bank.example.com;+1-555-965-2907;09/04/2022;sg;51817;ACTIVE;Airport
+30055;Zara;Orlov;Zara.Orlov.30055@bank.example.com;+1-555-992-6191;05/08/2021;FR;70693;Inactive;Main Street
+30056;Sakura;Kimura;Sakura.Kimura.30056@bank.example.com;+1-555-637-8416;08/11/2024;IN;59256;Pending;Harbour
+30057;Wei;Walker;Wei.Walker.30057@bank.example.com;+1-555-179-7432;18/02/2020;us;33254;Active;Main Street
+30058;Arjun;Taylor;Arjun.Taylor.30058@bank.example.com;+1-555-537-2506;11/03/2024;AU;06623;Inactive;Airport
+30059;Oliver;Liu;Oliver.Liu.30059@bank.example.com;+1-555-131-3271;29/01/2021;US;06436;ACTIVE;Harbour
+30060;Diego;Asante;Diego.Asante.30060@bank.example.com;+1-555-641-4907;02/03/2019;au;00297;ACTIVE;Main Street
+30061;Meera;Rahman;Meera.Rahman.30061@bank.example.com;+1-555-316-1870;09/01/2022;BR;44237;Pending;Harbour
+30062;Meera;Taylor;Meera.Taylor.30062@bank.example.com;+1-555-742-4445;26/03/2019;CA;39080;active;Airport
+30063;Oliver;Kimura;Oliver.Kimura.30063@bank.example.com;+1-555-421-5903;22/04/2021;in;62068;active;Airport
+30064;Isla;Mori;Isla.Mori.30064@bank.example.com;+1-555-819-3254;31/04/2020;SG;72415;ACTIVE;Airport
+30065;Pavel;Nair;Pavel.Nair.30065@bank.example.com;+1-555-760-3262;29/04/2023;DE;92196;Inactive;Harbour
+30066;Isla;Taylor;Isla.Taylor.30066@bank.example.com;+1-555-712-6120;23/09/2022;ca;14300;ACTIVE;Main Street
+30067;Abena;Rahman;Abena.Rahman.30067@bank.example.com;+1-555-744-5780;07/10/2016;JP;91973;active;Airport
+30068;Sakura;Asante;Sakura.Asante.30068@bank.example.com;+1-555-837-1552;03/05/2018;IN;83521;active;Airport
+30069;Diego;Moreau;Diego.Moreau.30069@bank.example.com;+1-555-650-7429;27/10/2019;gb;90971;ACTIVE;Airport
+30070;Ren;Khan;Ren.Khan.30070@bank.example.com;+1-555-727-5171;07/07/2021;AU;58419;ACTIVE;Airport
+30071;Kabir;Walker;Kabir.Walker.30071@bank.example.com;+1-555-478-8722;14/08/2023;SG;85825;Pending;Main Street
+30072;Lin;Laurent;Lin.Laurent.30072@bank.example.com;+1-555-200-1206;21/03/2017;jp;07776;active;Harbour
+30073;Abena;Romero;Abena.Romero.30073@bank.example.com;+1-555-942-8218;14/09/2019;AU;93381;Active;Main Street
+30074;Oliver;Walker;Oliver.Walker.30074@bank.example.com;+1-555-721-7155;06/02/2022;SG;58716;active;Airport
+30075;Isla;Taylor;Isla.Taylor.30075@bank.example.com;+1-555-678-5903;11/04/2017;sg;92327;active;Harbour
+30076;Sakura;Clarke;Sakura.Clarke.30076@bank.example.com;+1-555-759-4490;07/12/2017;CA;18234;Pending;Main Street
+30077;Tariq;Kimura;Tariq.Kimura.30077@bank.example.com;+1-555-504-8778;12/03/2018;CA;31637;ACTIVE;Harbour
+30078;Lin;Asante;Lin.Asante.30078@bank.example.com;+1-555-103-1881;06/12/2022;br;52729;ACTIVE;Main Street
+30079;Lucia;Zhang;Lucia.Zhang.30079@bank.example.com;+1-555-469-9518;07/07/2021;IN;92482;Inactive;Main Street
+30080;Arjun;Khan;Arjun.Khan.30080@bank.example.com;+1-555-142-3118;25/04/2017;JP;31719;Pending;Harbour
+30081;Clara;Joshi;Clara.Joshi.30081@bank.example.com;+1-555-756-9861;10/08/2022;IND;57429;ACTIVE;Harbour
+30082;Abena;Moreau;Abena.Moreau.30082@bank.example.com;+1-555-584-1770;26/07/2023;JP;90058;Active;Main Street
+30083;Irina;Vega;Irina.Vega.30083@bank.example.com;+1-555-472-5514;17/01/2025;DE;66859;Pending;Main Street
+30084;Diego;Mori;Diego.Mori.30084@bank.example.com;+1-555-957-1134;17/07/2022;fr;93860;Active;Airport
+30085;Sakura;Clarke;Sakura.Clarke.30085@bank.example.com;+1-555-909-3979;18/11/2021;US;02183;Pending;Airport
+30086;Arjun;Nair;Arjun.Nair.30086@bank.example.com;+1-555-352-4597;17/09/2015;JP;14630;Pending;Main Street
+30087;Lin;Hughes;Lin.Hughes.30087@bank.example.com;+1-555-205-1102;24/11/2015;fr;36933;Pending;Harbour
+30088;Wei;Zhang;Wei.Zhang.30088@bank.example.com;+1-555-512-7997;26/09/2016;BR;17089;Inactive;Harbour
+30089;Amelia;Zhang;Amelia.Zhang.30089@bank.example.com;+1-555-937-8208;20/09/2021;AU;21385;Inactive;Airport
+30090;Oliver;Gupta;Oliver.Gupta.30090@bank.example.com;+1-555-357-4066;25/02/2022;br;74781;active;Airport
+30091;George;Mori;George.Mori.30091@bank.example.com;+1-555-545-5414;17/12/2018;US;51829;Pending;Airport
+30092;Arjun;Liu;Arjun.Liu.30092@bank.example.com;+1-555-588-5287;09/10/2017;AU;93439;Inactive;Harbour
+30093;Isla;Liu;Isla.Liu.30093@bank.example.com;+1-555-967-9760;02/03/2020;de;99033;active;Harbour
+30094;Abena;Clarke;Abena.Clarke.30094@bank.example.com;+1-555-864-7337;08/11/2019;SG;60584;Pending;Main Street
+30095;Freya;Kimura;Freya.Kimura.30095@bank.example.com;+1-555-563-6943;09/11/2016;GB;30695;ACTIVE;Airport
+30096;Finn;Berg;Finn.Berg.30096@bank.example.com;+1-555-927-3828;17/12/2017;jp;74855;Inactive;Harbour
+30097;Diego;Asante;Diego.Asante.30097@bank.example.com;+1-555-111-7567;24/04/2017;AU;13383;Active;Airport
+30098;Irina;Romero;Irina.Romero.30098@bank.example.com;+1-555-850-7652;21/05/2023;JP;10644;Pending;Airport
+30099;Irina;Clarke;Irina.Clarke.30099@bank.example.com;+1-555-555-2547;12/11/2018;us;39814;Inactive;Main Street
+30100;Diego;Kimura;Diego.Kimura.30100@bank.example.com;+1-555-589-1081;01/03/2022;SG;26782;Frozen;Airport
+30101;Clara;Kimura;Clara.Kimura.30101@bank.example.com;+1-555-681-8958;21/07/2023;DE;11357;Pending;Main Street
+30102;Lucia;Vega;Lucia.Vega.30102@bank.example.com;+1-555-920-3968;17/01/2021;sg;29586;ACTIVE;Main Street
+30103;Ren;Moreau;Ren.Moreau.30103@bank.example.com;+1-555-701-4334;05/09/2024;GB;00304;Inactive;Harbour
+30104;Amelia;Asante;Amelia.Asante.30104@bank.example.com;+1-555-302-3985;24/11/2021;US;96340;ACTIVE;Main Street
+30105;Irina;Verma;Irina.Verma.30105@bank.example.com;+1-555-567-4226;23/01/2018;br;80950;Active;Main Street
+30106;Clara;Nair;Clara.Nair.30106@bank.example.com;+1-555-684-6980;08/04/2019;IN;10078;Inactive;Airport
+30107;Kwame;Verma;Kwame.Verma.30107@bank.example.com;+1-555-373-3421;11/01/2021;IN;69119;active;Harbour
+30108;Lin;Hughes;Lin.Hughes.30108@bank.example.com;+1-555-179-7832;02/02/2017;sg;40491;Inactive;Harbour
+30109;Diego;Rahman;Diego.Rahman.30109@bank.example.com;+1-555-902-2023;24/07/2017;SG;46097;active;Main Street
+30110;Isla;Gupta;Isla.Gupta.30110@bank.example.com;+1-555-430-2949;29/02/2016;JP;09491;Pending;Main Street
+30111;Sakura;Berg;Sakura.Berg.30111@bank.example.com;+1-555-860-4211;15/03/2021;us;98706;Active;Harbour
+30112;Kabir;Liu;Kabir.Liu.30112@bank.example.com;+1-555-871-1783;11/04/2023;AU;54782;active;Airport
+30113;Kabir;Boateng;Kabir.Boateng.30113@bank.example.com;+1-555-254-2882;16/03/2024;IN;18807;active;Harbour
+30114;Abena;Liu;Abena.Liu.30114@bank.example.com;+1-555-232-2463;30/05/2021;ca;43982;Active;Main Street
+30115;Sakura;Boateng;Sakura.Boateng.30115@bank.example.com;+1-555-772-1613;24/10/2019;AU;85709;Pending;Harbour
+30116;Meera;Asante;Meera.Asante.30116@bank.example.com;+1-555-983-1703;05/09/2022;BR;19090;Inactive;Harbour
+30117;Lin;Larsen;Lin.Larsen.30117@bank.example.com;+1-555-226-2410;09/05/2024;sg;94539;Pending;Harbour
+30118;Irina;Asante;Irina.Asante.30118@bank.example.com;+1-555-826-2184;13/06/2016;FR;31199;ACTIVE;Airport
+30119;Meera;Romero;HUGO.KHAN.30006@BANK.EXAMPLE.COM;+1-555-337-1782;14/03/2016;BR;02491;Pending;Airport
+30120;Lin;Clarke;Lin.Clarke.30120@bank.example.com;+1-555-445-7931;28/06/2015;gb;22035;ACTIVE;Main Street
+30121;Meera;Boateng;Meera.Boateng.30121@bank.example.com;+1-555-407-7983;31/01/2015;IN;55428;Active;Main Street
+30122;Sakura;Gupta;Sakura.Gupta.30122@bank.example.com;+1-555-297-7228;03/07/2024;GB;22957;active;Harbour
+30123;Isla;Zhang;Isla.Zhang.30123@bank.example.com;+1-555-932-6069;25/04/2021;br;65432;Inactive;Airport
+30124;Amelia;Boateng;Amelia.Boateng.30124@bank.example.com;+1-555-924-7888;12/11/2023;SG;60499;Pending;Harbour
+30125;Kabir;Volkov;Kabir.Volkov.30125@bank.example.com;+1-555-108-5185;09/12/2024;SG;60396;Active;Harbour
+30126;Kwame;Moreau;Kwame.Moreau.30126@bank.example.com;+1-555-261-4580;20/02/2024;in;96384;ACTIVE;Main Street
+30127;Wei;Hughes;Wei.Hughes.30127@bank.example.com;+1-555-619-7388;16/09/2024;IN;40462;Inactive;Harbour
+30128;Lucia;Asante;Lucia.Asante.30128@bank.example.com;+1-555-290-4605;21/11/2019;FR;04206;Inactive;Main Street
+30129;Amelia;Berg;Amelia.Berg.30129@bank.example.com;+1-555-508-4629;09/06/2021;ca;65884;active;Harbour
+30130;Hugo;Walker;Hugo.Walker.30130@bank.example.com;+1-555-126-7558;17/03/2025;US;07426;Inactive;Airport
+30131;Freya;Boateng;Freya.Boateng.30131@bank.example.com;+1-555-147-8658;24/01/2017;AU;06347;ACTIVE;Harbour
+30132;Tariq;Moreau;Tariq.Moreau.30132@bank.example.com;+1-555-791-9232;14/07/2015;jp;01574;Inactive;Airport
+30133;Finn;Asante;Finn.Asante.30133@bank.example.com;+1-555-592-3206;15/10/2022;DE;09790;ACTIVE;Main Street
+30134;Lin;Volkov;Lin.Volkov.30134@bank.example.com;+1-555-256-1348;08/02/2019;CA;89219;Pending;Airport
+30135;Abena;Orlov;Abena.Orlov.30135@bank.example.com;+1-555-804-6403;01/06/2024;us;10191;ACTIVE;Main Street
+30136;Arjun;Laurent;Arjun.Laurent.30136@bank.example.com;+1-555-361-2964;19/03/2022;SG;02698;active;Airport
+30137;Abena;Asante;Abena.Asante.30137@bank.example.com;+1-555-749-4069;06/02/2015;CA;28641;ACTIVE;Harbour
+30138;Hugo;Joshi;Hugo.Joshi.30138@bank.example.com;+1-555-345-4976;03/06/2017;ca;89214;ACTIVE;Main Street
+30139;Pavel;Hughes;Pavel.Hughes.30139@bank.example.com;+1-555-760-4961;14/09/2018;IN;84942;ACTIVE;Main Street
+30140;Lucia;Khan;Lucia.Khan.30140@bank.example.com;+1-555-808-4060;24/05/2017;BR;37286;Active;Harbour
+30061;Meera;Rahman;Meera.Rahman.30061@bank.example.com;+1-555-316-1870;09/01/2022;BR;44237;Pending;Harbour
+30142;Pavel;Vega;Pavel.Vega.30142@bank.example.com;+1-555-393-7918;14/12/2024;IN;70329;ACTIVE;Harbour
+30143;Kwame;Taylor;Kwame.Taylor.30143@bank.example.com;+1-555-166-8560;22/10/2021;GB;62989;Active;Main Street
+30144;Zara;Vega;Zara.Vega.30144@bank.example.com;+1-555-635-3215;02/04/2017;in;44393;active;Main Street
+30145;Isla;Volkov;Isla.Volkov.30145@bank.example.com;+1-555-365-8716;13/05/2025;US;95800;Active;Main Street
+30146;Clara;Nair;Clara.Nair.30146@bank.example.com;+1-555-908-8245;07/07/2023;CA;27142;ACTIVE;Main Street
+30147;Meera;Kimura;Meera.Kimura.30147@bank.example.com;+1-555-214-7812;11/01/2022;fr;03293;Active;Main Street
+30148;Isla;Verma;Isla.Verma.30148@bank.example.com;+1-555-831-5572;19/04/2025;FR;35204;Active;Main Street
+30149;Freya;Orlov;Freya.Orlov.30149@bank.example.com;+1-555-188-3892;28/03/2025;US;87666;Active;Main Street
+30150;Kwame;Volkov;Kwame.Volkov.30150@bank.example.com;+1-555-102-4720;16/07/2022;in;31601;active;Main Street

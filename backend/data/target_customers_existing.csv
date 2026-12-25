@@ -1,0 +1,13 @@
+customer_id,first_name,last_name,email,phone,age,signup_date,country_code,postal_code,status,loyalty_points,customer_segment
+10051,Priya,Patel,elena.wang.10051@example.com,+1-555-010-1001,26,2015-01-15,IN,20001,active,100,premium
+10101,Rohan,Reddy,kofi.petrov.10101@example.com,+1-555-010-1002,27,2015-02-15,GB,20002,active,200,enterprise
+10151,Ananya,Iyer,amara.novak.10151@example.com,+1-555-010-1003,28,2015-03-15,CA,20003,active,300,standard
+5004,James,Smith,existing.4@example.com,+1-555-010-1004,29,2015-04-15,DE,20004,active,400,premium
+5005,Olivia,Johnson,existing.5@example.com,+1-555-010-1005,30,2015-05-15,JP,20005,active,500,enterprise
+5006,Liam,Brown,existing.6@example.com,+1-555-010-1006,31,2015-06-15,BR,20006,active,600,standard
+5007,Emma,Garcia,existing.7@example.com,+1-555-010-1007,32,2015-07-15,AU,20007,active,700,premium
+5008,Noah,Martinez,existing.8@example.com,+1-555-010-1008,33,2015-08-15,FR,20008,active,800,enterprise
+5009,Sophia,Tanaka,existing.9@example.com,+1-555-010-1009,34,2015-09-15,SG,20009,active,900,standard
+5010,Mateo,Sato,existing.10@example.com,+1-555-010-1010,35,2015-10-15,US,20010,active,1000,premium
+5011,Camila,Hassan,existing.11@example.com,+1-555-010-1011,36,2015-11-15,IN,20011,active,1100,enterprise
+5012,Lucas,Ali,existing.12@example.com,+1-555-010-1012,37,2015-12-15,GB,20012,active,1200,standard
