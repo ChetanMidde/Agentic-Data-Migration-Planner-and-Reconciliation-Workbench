@@ -50,7 +50,7 @@ class SelectSource(Strict):
 
 class ProposePlan(Strict):
     actor: Name
-    planner: Literal["openai", "gemini", "rules"]
+    planner: Literal["local", "rules"]
 
 
 class EditPlan(Strict):

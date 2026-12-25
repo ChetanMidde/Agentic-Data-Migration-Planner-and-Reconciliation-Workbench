@@ -53,10 +53,10 @@ export function StatusPill({ status }: { status: string }) {
 }
 
 export function OriginPill({ origin, model }: { origin: string; model?: string | null }) {
-  if (origin === 'openai') return <Pill tone="info">ChatGPT agent{model ? ` · ${model}` : ''}</Pill>
-  if (origin === 'gemini') return <Pill tone="info">Gemini agent{model ? ` · ${model}` : ''}</Pill>
-  if (origin === 'rules') return <Pill>Rule-based, not AI</Pill>
-  return <Pill>Edited by a person</Pill>
+  if (origin === 'local') return <Pill tone="info">Trained model{model ? ` · ${model}` : ''}</Pill>
+  if (origin === 'rules') return <Pill>Rule-based</Pill>
+  if (origin === 'user') return <Pill>Edited by a person</Pill>
+  return <Pill tone="info">Earlier planner{model ? ` · ${model}` : ''}</Pill>
 }
 
 export function PageHeader({ title, description, children }: { title: string; description: string; children?: ReactNode }) {

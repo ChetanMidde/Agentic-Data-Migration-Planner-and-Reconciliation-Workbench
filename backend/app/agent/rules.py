@@ -1,5 +1,8 @@
-from .tools import Toolbox
+from typing import Callable, NamedTuple
 
+from .tools import MAX_SAMPLE, Toolbox
+
+UNSURE = 0.9
 FULL_NAME = ["fullname", "customername", "clientname", "contactname", "name"]
 ALIASES = {
     "customer_id": ["custid", "customerid", "customerno", "customernumber", "custno", "clientid", "accountid", "id"],
@@ -22,21 +25,37 @@ def normalize(name: str) -> str:
     return "".join(c for c in name.lower() if c.isalnum())
 
 
-def match(target: str, by_name: dict[str, str]) -> str | None:
-    return next((by_name[a] for a in [normalize(target), *ALIASES.get(target, [])] if a in by_name), None)
+class Match(NamedTuple):
+    source: str
+    reason: str
+    confidence: float = 1.0
+    is_full_name: bool = False
+
+
+Chooser = Callable[[dict[str, list], list[str]], dict[str, Match]]
+
+
+def match_by_name(columns: dict[str, list], targets: list[str]) -> dict[str, Match]:
+    by_name = {normalize(c): c for c in reversed(columns)}
+    out = {}
+    for target in targets:
+        found = next((a for a in [normalize(target), *ALIASES.get(target, [])] if a in by_name), None)
+        if found:
+            out[target] = Match(by_name[found], f"'{by_name[found]}' matches '{target}' by name.", is_full_name=found in FULL_NAME)
+    return out
 
 
 def count(n: int, noun: str, one: str = "", many: str = "") -> str:
     return f"{n} {noun}{'' if n == 1 else 's'} {one if n == 1 else many}".strip()
 
 
-def run(toolbox: Toolbox) -> None:
+def run(toolbox: Toolbox, choose: Chooser = match_by_name) -> None:
     schema = toolbox.call("inspect_source_schema")
     source = [f["name"] for f in schema["fields"]]
-    by_name = {normalize(f): f for f in reversed(source)}
     target = toolbox.call("inspect_target_schema")["fields"]
     toolbox.call("list_transformations")
-    toolbox.call("sample_source_records", {"limit": 10})
+    records = toolbox.call("sample_source_records", {"limit": MAX_SAMPLE})["records"]
+    matches = choose({f: [r[f] for r in records] for f in source}, [t["name"] for t in target])
     profiles: dict[str, dict] = {}
     mappings, risks, questions = [], [], []
 
@@ -48,28 +67,29 @@ def run(toolbox: Toolbox) -> None:
 
     for t in target:
         name = t["name"]
-        src = match(name, by_name)
-        if src is None:
+        found = matches.get(name)
+        if found is None:
             if t["required"] and t.get("enum"):
                 value = t["enum"][0]
-                mappings.append({"target_field": name, "transformations": [{"type": "default_value", "string_value": value}],
+                mappings.append({"target_field": name, "transformations": [{"type": "default_value", "value": value}],
                                  "confidence": 0.4, "rationale": f"No source field matches. Uses the constant '{value}'."})
                 risk("high", name, f"Required field with no source equivalent. Every record would receive '{value}'.")
                 ask(name, f"Is '{value}' the right {name} for all migrated customers? Allowed: {', '.join(t['enum'])}.")
             elif t["required"]:
-                risk("high", name, "Required field, but no source column has a matching name. Map it by hand before approval.")
+                risk("high", name, "Required field, but no source column was recognised for it. Map it by hand before approval.")
                 ask(name, f"Which source column holds {name}?")
             continue
+        src = found.source
         if src not in profiles:
             profiles[src] = toolbox.call("profile_source_field", {"field": src})
         p = profiles[src]
-        chain, why, confidence = [], [f"'{src}' matches '{name}' by name."], 0.95
+        chain, why, confidence = [], [found.reason], 0.95
         filled = p["total"] - p["blank"]
         if p["type"] == "string":
             chain.append({"type": "trim_whitespace"})
             if p["padded_whitespace"]:
                 why.append(f"{count(p['padded_whitespace'], 'value', 'has', 'have')} extra spaces.")
-        if name in ("first_name", "last_name") and normalize(src) in FULL_NAME:
+        if name in ("first_name", "last_name") and found.is_full_name:
             chain.append({"type": "split_full_name", "part": name.split("_")[0]})
             confidence = 0.85
             why.append("Splits the combined name.")
@@ -107,15 +127,18 @@ def run(toolbox: Toolbox) -> None:
             chain.append({"type": "lowercase"})
             why.append("Values are lowercased.")
         if name == "loyalty_points" and p["blank"]:
-            chain.append({"type": "default_value", "integer_value": 0})
+            chain.append({"type": "default_value", "value": 0})
             why.append(f"{count(p['blank'], 'blank value', 'becomes', 'become')} 0.")
             ask(name, "Do blank loyalty points mean zero, or unknown? The plan currently writes 0.")
         elif t["required"] and p["blank"]:
             risk("medium", name, f"{count(p['blank'], 'record', 'has', 'have')} no {src} and will be rejected.")
+        if found.confidence < UNSURE:
+            risk("medium", name, f"The planner is only {found.confidence:.0%} sure that {src} holds {name}.")
+            ask(name, f"Does the column {src} really hold {name}?")
         if t.get("unique") and p["distinct"] < filled:
             risk("medium", name, f"{src} has {count(filled - p['distinct'], 'repeated value')}. Later duplicates will be quarantined.")
         mappings.append({"target_field": name, "source_field": src, "transformations": chain or [{"type": "direct_copy"}],
-                         "confidence": confidence, "rationale": " ".join(why)})
+                         "confidence": round(min(confidence, found.confidence), 2), "rationale": " ".join(why)})
 
     unused = sorted(set(source) - {m.get("source_field") for m in mappings})
     if unused:
@@ -127,4 +150,4 @@ def run(toolbox: Toolbox) -> None:
                    f"Found {len(risks)} risks and {len(questions)} open questions.",
         "mappings": mappings, "risks": risks, "clarification_questions": questions})
     if toolbox.plan is None:
-        raise RuntimeError("The rule-based planner produced an invalid plan: " + str(toolbox.steps[-1]["result"]))
+        raise RuntimeError("The planner produced an invalid plan: " + str(toolbox.steps[-1]["result"]))

@@ -28,15 +28,11 @@ export default function MappingPage() {
 }
 
 function Planner({ m }: { m: MigrationDetail }) {
-  const { config } = useStore()
   const { job, start } = usePlanning()
   const running = job?.status === 'running' ? job : null
   const busy = !!running
-  const [choice, setChoice] = useState<PlannerId | null>(null)
+  const [planner, setPlanner] = useState<PlannerId>('local')
   const [confirm, setConfirm] = useState(false)
-  const planner = choice ?? (config?.openai_configured ? 'openai' : config?.gemini_configured ? 'gemini' : 'rules')
-  const ai = planner === 'openai' ? { name: 'ChatGPT', company: 'OpenAI', key: 'OPENAI_API_KEY', ready: config?.openai_configured }
-    : planner === 'gemini' ? { name: 'Gemini', company: 'Google', key: 'GEMINI_API_KEY', ready: config?.gemini_configured } : null
   const locked = !EDITABLE.includes(m.status)
   const propose = () => {
     setConfirm(false)
@@ -47,17 +43,13 @@ function Planner({ m }: { m: MigrationDetail }) {
       description={`Source: ${m.source_name}, ${m.source_count} records. The planner inspects both schemas, samples and profiles the source, validates its mappings, then submits a plan. It cannot write data.`}>
       {locked ? <p className="text-muted-foreground">The plan is locked because execution has started. To use a different plan, roll back and create a new migration.</p> : (
         <div className="flex flex-wrap items-center gap-3">
-          <Picker label="Planner" className="w-72" value={planner} disabled={busy} onChange={(v) => setChoice(v as PlannerId)} options={[
-            { value: 'openai', label: `ChatGPT agent (${config?.openai_model ?? ''})` },
-            { value: 'gemini', label: `Gemini agent (${config?.gemini_model ?? ''})` }, { value: 'rules', label: 'Rule-based planner (not AI)' }]} />
-          <Button disabled={busy || (!!ai && !ai.ready)} onClick={() => m.plan ? setConfirm(true) : propose()}>
+          <Picker label="Planner" className="w-72" value={planner} disabled={busy} onChange={(v) => setPlanner(v as PlannerId)} options={[
+            { value: 'local', label: 'Trained model (recommended)' }, { value: 'rules', label: 'Rule-based planner' }]} />
+          <Button disabled={busy} onClick={() => m.plan ? setConfirm(true) : propose()}>
             {busy ? <Loader2 className="animate-spin" /> : <Sparkles />}{busy ? 'Planning…' : 'Generate plan'}
           </Button>
-          {ai && !ai.ready &&
-            <span className="text-muted-foreground">Set {ai.key} in backend/.env and restart the server to use {ai.name}.</span>}
           {running && <span className="text-muted-foreground">{running.migrationId === m.id ? 'Progress is in the pop-up. You can use other pages meanwhile.' : `A plan for #${running.migrationId} ${running.migrationName} is being generated. Only one can run at a time.`}</span>}
-          {ai?.ready && !busy && <span className="text-muted-foreground">Sends sample records to {ai.company}. Use the rule-based planner for confidential data.</span>}
-          {planner === 'rules' && !busy && <span className="text-muted-foreground">Uses field names and data profiling. It does not read your answers to questions.</span>}
+          {!busy && <span className="text-muted-foreground">{planner === 'local' ? 'Recognises columns from their names and values.' : 'Recognises columns from a fixed list of names.'} Runs on this computer; no data is sent out.</span>}
         </div>
       )}
       <Confirm open={confirm} onClose={() => setConfirm(false)} busy={busy} onConfirm={propose} confirmLabel="Generate new version"
@@ -147,7 +139,7 @@ function Editor({ m, plan }: { m: MigrationDetail; plan: PlanVersion }) {
       </Panel>
       <div className="mb-5 grid gap-5 lg:grid-cols-2">
         <Panel title="Risks" description={plan.origin === 'user' ? 'Carried over from the last generated proposal.' : 'Reported by the planner for this proposal.'}><RiskList risks={plan.content.risks} /></Panel>
-        <Panel title="Clarification questions" description="Answers are recorded in the audit history and given to the AI planner on the next proposal."><Questions m={m} plan={plan} /></Panel>
+        <Panel title="Clarification questions" description="Answers are recorded in the audit history."><Questions m={m} plan={plan} /></Panel>
       </div>
       <Panel className="mb-5" title="Schema checks" description="Computed from the mappings above, including unsaved changes."><IssueList issues={issues} />{!issues.length && <Empty>No problems found.</Empty>}</Panel>
     </>

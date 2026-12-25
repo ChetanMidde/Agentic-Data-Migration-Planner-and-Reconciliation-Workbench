@@ -1,45 +1,37 @@
 import json
 
-from .. import config, datasets, plans
+from .. import datasets, plans
 from ..db import audit, now, transaction
 from ..errors import AppError
-from . import gemini, openai, rules
+from . import model, rules
 from .tools import Toolbox
 
+NOTES = {"local": "Proposed by the trained model", "rules": "Proposed by the rule-based planner"}
 
-def propose(conn, migration_id: int, planner: str, actor: str, client=None) -> dict:
+
+def propose(conn, migration_id: int, planner: str, actor: str) -> dict:
     plans.ensure_editable(plans.get_migration(conn, migration_id))
     current = plans.current_version(conn, migration_id)
     base = current["version"] if current else 0
     toolbox = Toolbox(datasets.for_migration(conn, migration_id))
-    model, started = None, now()
+    trained = planner == "local"
+    model_name, started = model.load()["name"] if trained else None, now()
 
     def record(status, version_id=None, error=None):
         conn.execute(
             """INSERT INTO agent_runs (migration_id, plan_version_id, planner, model, status, steps_json, error,
                started_at, finished_at) VALUES (?,?,?,?,?,?,?,?,?)""",
-            (migration_id, version_id, planner, model, status, json.dumps(toolbox.steps), error, started, now()))
+            (migration_id, version_id, planner, model_name, status, json.dumps(toolbox.steps), error, started, now()))
 
     try:
-        if planner == "gemini":
-            model = config.gemini_model()
-            model = gemini.run(toolbox, plans.list_answers(conn, migration_id), client)
-        elif planner == "openai":
-            model = config.openai_model()
-            openai.run(toolbox, plans.list_answers(conn, migration_id), client)
-        else:
-            rules.run(toolbox)
-    except AppError as exc:
+        rules.run(toolbox, model.choose if trained else rules.match_by_name)
+    except Exception as exc:
         with transaction(conn):
-            record("failed", error=exc.message)
-            audit(conn, migration_id, "planning_failed", actor, {"planner": planner, "error": exc.message})
-        raise
+            record("failed", error=str(exc))
+            audit(conn, migration_id, "planning_failed", actor, {"planner": planner, "error": str(exc)})
+        raise AppError(500, "planning_failed", f"No plan was created. {exc}") from exc
     with transaction(conn):
-        note = {"gemini": "Proposed by the Gemini agent", "openai": "Proposed by the ChatGPT agent",
-                "rules": "Proposed by the rule-based planner"}[planner]
-        if planner == "gemini" and model != config.gemini_model():
-            note += f" using the fallback model, because {config.gemini_model()} was unavailable"
-        version = plans.add_version(conn, migration_id, toolbox.plan, planner, actor, model=model, note=note,
-                                    base_version=base)
+        version = plans.add_version(conn, migration_id, toolbox.plan, planner, actor, model=model_name,
+                                    note=NOTES[planner], base_version=base)
         record("succeeded", version["id"])
     return version

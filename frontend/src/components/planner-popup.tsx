@@ -5,7 +5,7 @@ import { usePlanning } from '@/lib/planning'
 import { useStore } from '@/lib/store'
 import { Button } from '@/components/ui/button'
 
-const NAMES = { openai: 'ChatGPT agent', gemini: 'Gemini agent', rules: 'Rule-based planner' }
+const NAMES = { local: 'Trained model', rules: 'Rule-based planner' }
 
 function Elapsed({ from, to }: { from: number; to?: number }) {
   const [now, setNow] = useState(() => Date.now())
@@ -49,7 +49,7 @@ export function PlannerPopup() {
             <div className="font-medium break-words">#{job.migrationId} {job.migrationName}</div>
             <div className="text-muted-foreground">{NAMES[job.planner]}</div>
           </div>
-          {running && <p className="text-muted-foreground">You can keep using other pages.{job.planner !== 'rules' && ' This usually takes a minute or two.'}</p>}
+          {running && <p className="text-muted-foreground">You can keep using other pages.</p>}
           {job.status === 'failed' && (
             <p className="max-h-40 overflow-y-auto break-words">{kept ? 'You saved changes to this plan while the new one was being made, so your changes were kept.' : job.message}</p>
           )}

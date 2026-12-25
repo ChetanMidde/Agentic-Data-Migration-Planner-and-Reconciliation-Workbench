@@ -5,10 +5,3 @@ services:
     plan: free
     healthCheckPath: /healthz
     autoDeployTrigger: commit
-    envVars:
-      - key: APP_PASSWORD
-        sync: false
-      - key: GEMINI_API_KEY
-        sync: false
-      - key: OPENAI_API_KEY
-        sync: false

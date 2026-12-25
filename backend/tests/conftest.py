@@ -9,12 +9,6 @@ ACTOR = "Test Reviewer"
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setenv("DATAFLOW_DB_PATH", str(tmp_path / "test.db"))
-    monkeypatch.setenv("APP_PASSWORD", "")
-    monkeypatch.setenv("OPENAI_API_KEY", "")
-    monkeypatch.setenv("GEMINI_API_KEY", "")
-    monkeypatch.setenv("GEMINI_MODEL", "main-model")
-    monkeypatch.setenv("GEMINI_FALLBACK_MODELS", "backup-model")
-    monkeypatch.setenv("OPENAI_MODEL", "gpt-test")
     from app.main import app
     with TestClient(app) as c:
         yield c
@@ -42,16 +36,16 @@ class Flow:
         assert r.status_code == 200, r.text
         return r.json()
 
-    def planned(self, name="Test"):
+    def planned(self, name="Test", planner="rules"):
         m = self.post("", 201, name=name, actor=ACTOR)
-        return self.post(f"/{m['id']}/propose", actor=ACTOR, planner="rules")
+        return self.post(f"/{m['id']}/propose", actor=ACTOR, planner=planner)
 
     def decide(self, m, decision="approved", status=200):
         return self.post(f"/{m['id']}/decision", status, version=m["plan"]["version"],
                          plan_hash=m["plan"]["content_hash"], decision=decision, reviewer=ACTOR)
 
-    def approved(self, name="Test"):
-        return self.decide(self.planned(name))
+    def approved(self, name="Test", planner="rules"):
+        return self.decide(self.planned(name, planner))
 
     def execute(self, m, status=200, **extra):
         return self.post(f"/{m['id']}/execute", status, actor=ACTOR, version=m["plan"]["version"], **extra)

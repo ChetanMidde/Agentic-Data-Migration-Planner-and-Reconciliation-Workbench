@@ -16,14 +16,13 @@ from .errors import AppError, not_found
 from .schemas import (ActorOnly, ActorVersion, Answer, CreateMigration, Decision, EditPlan, Execute, ProposePlan, Rollback,
                       SelectSource, ValidateMappings)
 from .transforms import CATALOG, SUPPORTED_TYPES
-from .web import HEALTH_PATH, PasswordGate, Website, require_password_online
+from .web import Website
 
 Conn = Annotated[Connection, Depends(get_conn)]
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    require_password_online()
     conn = connect()
     try:
         seed.ensure_seeded(conn)
@@ -35,7 +34,6 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="DataFlow AI", version="1.0.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=config.cors_origins(), allow_methods=["*"], allow_headers=["*"])
-app.add_middleware(PasswordGate)
 
 
 @app.exception_handler(AppError)
@@ -76,9 +74,7 @@ RUNS = f"SELECT {RUN_COLUMNS} FROM execution_runs r JOIN plan_versions v ON v.id
 
 @app.get("/api/config")
 def get_config():
-    return {"openai_configured": config.openai_api_key() is not None, "openai_model": config.openai_model(),
-            "gemini_configured": config.gemini_api_key() is not None, "gemini_model": config.gemini_model(),
-            "batch_size": config.BATCH_SIZE, "max_source_records": config.MAX_SOURCE_RECORDS}
+    return {"batch_size": config.BATCH_SIZE, "max_source_records": config.MAX_SOURCE_RECORDS}
 
 
 @app.get("/api/schemas")
@@ -292,7 +288,7 @@ def history(conn: Conn, migration_id: int | None = None):
     }
 
 
-@app.get(HEALTH_PATH, include_in_schema=False)
+@app.get("/healthz", include_in_schema=False)
 def health():
     return {"status": "ok"}
 

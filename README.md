@@ -1,8 +1,8 @@
 # DataFlow AI
 
-DataFlow AI moves customer records from an old system into a new one, safely. An AI planner studies the old data and proposes how each field should be converted. A person reviews and approves that plan. Only then does the app move the data, check the result, and keep the option to undo it.
+DataFlow AI moves customer records from an old system into a new one, safely. A planner, using a small model trained inside this project, studies the old data and proposes how each field should be converted. A person reviews and approves that plan. Only then does the app move the data, check the result, and keep the option to undo it.
 
-It runs on your own computer: a FastAPI and SQLite backend with a React and TypeScript interface.
+It runs on your own computer: a FastAPI and SQLite backend with a React and TypeScript interface. It uses no outside services, API keys or passwords, and your data is never sent anywhere.
 
 **Contents:** [The problem](#the-problem) · [How a migration works](#how-a-migration-works) · [One record, start to finish](#one-record-start-to-finish) · [Setup](#setup) · [Try it](#try-it) · [The ten pages](#the-ten-pages) · [Data](#data) · [Planners](#planners) · [Safety rules](#safety-rules) · [Architecture](#architecture) · [API](#api) · [Put it online](#put-it-online) · [Tests](#tests) · [Troubleshooting](#troubleshooting) · [Limits](#limits)
 
@@ -14,7 +14,7 @@ Converting this by hand is slow, and a script nobody reviewed can damage the new
 
 | Who | Does what | Cannot do |
 |---|---|---|
-| **Planner** (AI or rule-based) | Inspects the data and proposes a plan | Write data or run code |
+| **Planner** (trained model or fixed rules) | Inspects the data and proposes a plan | Write data or run code |
 | **Person** | Reviews, edits and approves one exact version of the plan | Skip approval |
 | **Engine** (ordinary, predictable code) | Converts, checks and moves the records | Depart from the approved plan |
 
@@ -61,7 +61,7 @@ Other records cannot be converted. `SRC-0023` has the age `forty`, which is not 
 
 ## Setup
 
-You need Python 3.11 or later and Node.js 22.12 or later. The commands are for Windows PowerShell; on macOS or Linux use `python3 -m venv .venv`, `.venv/bin/python` and `cp`.
+You need Python 3.11 or later and Node.js 22.12 or later. The commands are for Windows PowerShell; on macOS or Linux use `python3 -m venv .venv`, `.venv/bin/python`.
 
 **Terminal 1, backend**
 
@@ -69,7 +69,6 @@ You need Python 3.11 or later and Node.js 22.12 or later. The commands are for W
 cd backend
 py -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
-Copy-Item .env.example .env
 .venv\Scripts\python -m uvicorn app.main:app --port 8000
 ```
 
@@ -85,27 +84,19 @@ Open http://localhost:5173. The database is created and filled on first start.
 
 ### Settings
 
-All settings are optional and go in `backend/.env`. Restart the backend after a change.
+Nothing needs to be configured. Two optional environment variables exist:
 
-| Setting | Purpose |
+| Variable | Purpose |
 |---|---|
-| `GEMINI_API_KEY` | Enables the Gemini planner. Create a key in [Google AI Studio](https://aistudio.google.com/apikey). |
-| `GEMINI_MODEL` | Main Gemini model |
-| `GEMINI_FALLBACK_MODELS` | Models to try, in order, when the main one is unavailable |
-| `OPENAI_API_KEY` | Enables the ChatGPT planner. Create a key on the [OpenAI platform](https://platform.openai.com/api-keys). API credit is separate from ChatGPT Plus. |
-| `OPENAI_MODEL` | OpenAI model |
-| `DATAFLOW_DB_PATH` | Database location |
+| `DATAFLOW_DB_PATH` | Stores the database somewhere other than `backend/data/dataflow.db` |
 | `CORS_ORIGINS` | Needed only if the interface is served from another address |
-| `APP_PASSWORD` | Asks every visitor for this password. Leave blank on your own machine. |
-
-`.env` holds secret keys. It is listed in `.gitignore`; do not share it or commit it. Without any key, the app works fully with the rule-based planner.
 
 ## Try it
 
-This uses the default sample, `legacy_customers`, and the rule-based planner.
+This uses the default sample, `legacy_customers`.
 
 1. **New migration**: give it a name.
-2. **Mapping workbench**: choose *Rule-based planner* and select *Generate plan*. Read the mappings, risks and questions. To see versioning, change something and save it as version 2.
+2. **Mapping workbench**: keep *Trained model* selected and choose *Generate plan*. Read the mappings, risks and questions. To see versioning, change something and save it as version 2.
 3. **Approval center**: approve the current version.
 4. **Dry run**: 274 records are accepted and 26 rejected, 8 of them duplicates. Nothing is written to the target.
 5. **Execution**: in the confirmation, set *Failure test* to stop after 100 records. The run fails partway and keeps its finished batches.
@@ -173,7 +164,7 @@ Choose one under *Source dataset* in **Schema inspector**, then create a migrati
 | `hotel_guests.csv` | 100 | 95 | 5 | Tab, DD-MM-YYYY dates |
 | `telecom_subscribers.csv` | 200 | 191 | 9 | Comma, MM/DD/YYYY dates, many blank reward points |
 
-The counts are for the rule-based plan, unedited. The five CSV files are in `backend/data/samples/`. Valid records do not collide across samples, so you can migrate all of them into the same target.
+The counts are for an unedited plan and are the same for both planners. The five CSV files are in `backend/data/samples/`. Valid records do not collide across samples, so you can migrate all of them into the same target.
 
 ### Your own data
 
@@ -183,40 +174,56 @@ In **Schema inspector**, select *Upload CSV*. The file needs a header row; colum
 - Every column is read as text, so values such as `01234` keep their leading zeros.
 - An optional `source_record_id` column identifies records. Without it, records are numbered `ROW-0001` onwards.
 - New migrations use the selected dataset. Existing migrations keep the one they started with.
-- The data must describe customers. If the rule-based planner does not recognise a required column, map it by hand in the workbench.
+- The data must describe customers. If the planner does not recognise a required column, map it by hand in the workbench.
 
 ## Planners
 
-| | ChatGPT agent | Gemini agent | Rule-based planner |
-|---|---|---|---|
-| Is it AI? | Yes | Yes | No |
-| Needs a key | `OPENAI_API_KEY` | `GEMINI_API_KEY` | No |
-| Method | Calls the tools below in a loop | Same loop and tools | Matches field names and profiles the data |
-| Uses your answers to questions | Yes | Yes | No |
-| Sends data outside | To OpenAI | To Google | No |
+Both planners run on your computer and need no key or internet connection.
 
-The workbench preselects ChatGPT if its key is set, then Gemini, then the rule-based planner. You can choose another each time.
+| | Trained model (default) | Rule-based planner |
+|---|---|---|
+| Recognises a column by | Its name **and** its values | A fixed list of known names |
+| Handles names it has not seen | Often, for example `Patron Ref` or `Column7` full of emails | No |
+| Says how sure it is | Yes, and it asks you when it is below 90% | No |
 
-**Privacy:** the AI planners send column names, sample records and example values to OpenAI or Google. For confidential data, use the rule-based planner, which runs locally.
+After the columns are recognised, both use the same rules to choose conversions, count problems and write the risks and questions.
 
-### What the AI can do
+### How the trained model works
 
-The AI never receives direct access to the database. It can only ask for these seven tools:
+It is a small text classifier (softmax regression), not a chatbot. It cannot hold a conversation or invent instructions.
+
+1. **Training data**: `backend/app/agent/training.py` generates thousands of example columns. It writes known names in many styles (`custNo`, `CUSTOMER_NUMBER`, `client-id`) and fills them with typical values.
+2. **Learning**: it learns which name fragments and value patterns, such as an `@` or a two-letter code, point to each field. It also learns look-alikes to ignore, such as date of birth.
+3. **Saved file**: the result is `backend/app/agent/column_model.json`, a plain file of numbers included in the project.
+4. **Use**: for each source column, it gives a probability for every target field. The best matches above 50% go into the plan, for a person to review.
+
+It chose the right field for 96.6% of 900 generated test columns whose names were left out of training. Real files can be messier, so always review the plan.
+
+To train it again after changing the examples (takes a few seconds):
+
+```powershell
+cd backend
+.venv\Scripts\python -m app.agent.training
+```
+
+### What a planner can do
+
+A planner has no direct access to the database. It uses only these seven tools, and every call is shown under *Planner activity*:
 
 | Tool | Purpose |
 |---|---|
 | `inspect_source_schema`, `inspect_target_schema` | Read the field definitions |
-| `sample_source_records` | Read a few source records |
+| `sample_source_records` | Read up to 20 source records |
 | `profile_source_field` | Count blanks, formats and distinct values in one field |
 | `list_transformations` | List the allowed conversions |
 | `validate_mappings` | Check a draft plan for errors |
 | `submit_plan` | Hand in the plan for human review |
 
-None of them can write to the target or run code. Every call is shown under *Planner activity*.
+None of them can write to the target or run code.
 
 ### The nine conversions
 
-A plan can use only these. The backend refuses anything else, whether it comes from a person or the AI.
+A plan can use only these. The backend refuses anything else, whether it comes from a person or a planner.
 
 | Conversion | Example |
 |---|---|
@@ -229,10 +236,6 @@ A plan can use only these. The backend refuses anything else, whether it comes f
 | Lowercase | `Active` → `active` |
 | Default value | blank → `0` |
 | Date format conversion | `01/31/2017` → `2017-01-31` |
-
-### When a service is unavailable
-
-The app waits and retries when an AI service is overloaded. Gemini then tries its fallback models, and the plan records which model wrote it. If that fails too, the app shows the error. It never switches to a different planner by itself.
 
 ## Safety rules
 
@@ -252,10 +255,9 @@ The app waits and retries when an AI service is overloaded. Gemini then tries it
 ```mermaid
 flowchart TB
     UI["React interface<br/>localhost:5173"] -->|/api| API["FastAPI backend<br/>localhost:8000"]
-    API --> P["Planner<br/>ChatGPT, Gemini or rules"]
+    API --> P["Planner<br/>trained model or rules"]
     API --> E["Migration engine"]
     P --> T["Seven read-and-plan tools"]
-    P -.->|AI planners only| X["OpenAI or Google"]
     T --> DB[("SQLite")]
     E --> DB
 ```
@@ -265,7 +267,7 @@ flowchart TB
 | Interface | React 19, TypeScript, Tailwind CSS, shadcn/ui, Recharts, Vite |
 | Backend | Python, FastAPI, Pydantic |
 | Database | SQLite, one local file holding source, target and history |
-| AI | OpenAI Responses API, Google Gen AI SDK |
+| Trained model | Plain Python, no machine-learning library or outside service |
 
 ### Folders
 
@@ -283,9 +285,9 @@ backend/
     plans.py         Versions, approvals and the check before execution
     execution.py     Dry run, execution, reconciliation, rollback
     seed.py          Loading and resetting data
-    config.py        Settings from .env
-    web.py           Password check and serving the built interface
-    agent/           Tools, ChatGPT and Gemini loops, rule-based planner
+    config.py        File locations and limits
+    web.py           Serves the built interface
+    agent/           Planner tools, trained model, training script, rules
   data/              CSV files; the database is created here
   tests/
 frontend/
@@ -330,18 +332,17 @@ Interactive documentation is at http://localhost:8000/docs while the backend run
 
 ## Put it online
 
-The included `render.yaml` runs the interface and backend as one service on [Render](https://render.com)'s free plan.
+The included `render.yaml` runs the interface and backend as one service on [Render](https://render.com)'s free plan. No settings are needed.
 
 1. Sign in to Render with GitHub.
 2. Select **New**, then **Blueprint**, and choose this repository.
-3. Enter an `APP_PASSWORD`. Use a long one; the app will not start online without it. The API keys are optional.
-4. Apply the blueprint and open the address Render gives you. The browser asks for a user name and password: enter any user name and your password.
+3. Apply the blueprint and open the address Render gives you.
 
-Things to know about the free plan:
+Things to know:
 
-- **Data is temporary.** Migrations, uploads and history are lost whenever the service restarts, redeploys or sleeps. The samples are loaded again each time. Keeping data needs a paid service with a disk and `DATAFLOW_DB_PATH` pointing to it.
+- **It is open to everyone.** Anyone with the address can use the app and see or change what is in it. Do not upload real customer data.
+- **Data is temporary** on the free plan. Migrations, uploads and history are lost whenever the service restarts, redeploys or sleeps. The samples are loaded again each time.
 - **It sleeps** after 15 minutes without visitors. The next visit takes about a minute.
-- **Everyone shares one workspace and one password.** Do not upload real customer data. If you add an API key, visitors with the password use your quota.
 
 ## Tests
 
@@ -351,7 +352,7 @@ cd backend
 .venv\Scripts\python -m pytest
 ```
 
-The tests use temporary databases and scripted AI replies, so they need no key or network and do not touch your data.
+The tests use temporary databases, so they do not touch your data.
 
 | Requirement | Test |
 |---|---|
@@ -366,6 +367,8 @@ The tests use temporary databases and scripted AI replies, so they need no key o
 | Rollback | `test_rollback_restores_the_original_target` |
 | Uploaded CSV, end to end | `test_uploaded_file_is_planned_migrated_reconciled_and_rolled_back` |
 | Each sample, end to end | `test_sample_runs_the_whole_workflow` |
+| Trained model accuracy | `test_saved_model_is_accurate_on_names_it_never_saw` |
+| No API clients, keys or passwords | `test_project_has_no_api_clients_keys_or_passwords` |
 
 To check the interface, run `npm run lint` and `npm run build` in `frontend`.
 
@@ -375,9 +378,8 @@ To check the interface, run `npm run lint` and `npm run build` in `frontend`.
 |---|---|
 | "Cannot reach the server" or "The server is unavailable" | Start the backend and keep its terminal open. |
 | Port 5173 or 8000 is already in use | The app may already be running. Close the other copy first. |
-| *Generate plan* is greyed out | The chosen planner has no key, or another plan is being generated. |
-| "The OpenAI account has no API credit" | Add API credit, or use another planner. |
-| Gemini is slow or unavailable | Planning can take a few minutes when Google is busy. Try again later, or use the rule-based planner. |
+| *Generate plan* is greyed out | Another plan is being generated. |
+| The model picks a wrong column | Change the source field in the workbench and save a new version. |
 | A plan cannot be approved | Fix the errors marked in the workbench, usually a required field with no mapping. |
 | Every record is rejected as a duplicate | Those customers are already in the target. Choose other data, or roll back the migration that added them. |
 
@@ -386,4 +388,4 @@ To check the interface, run `npm run lint` and `npm run build` in `frontend`.
 - One source dataset at a time, with up to 1,000 records.
 - One fixed target table. The app does not connect to production or cloud databases.
 - Only the nine conversions above; no custom code.
-- There are no user accounts. *Acting as* is a name typed by the user, recorded for the audit history but not verified. `APP_PASSWORD` is one shared password for everyone.
+- There are no user accounts. *Acting as* is a name typed by the user, recorded for the audit history but not verified. Anyone who can open the app can use it.

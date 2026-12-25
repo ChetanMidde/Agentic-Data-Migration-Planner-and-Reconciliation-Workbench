@@ -69,7 +69,7 @@ CREATE TABLE IF NOT EXISTS plan_versions (
     version INTEGER NOT NULL,
     content_json TEXT NOT NULL,
     content_hash TEXT NOT NULL,
-    origin TEXT NOT NULL CHECK (origin IN ('openai','gemini','rules','user')),
+    origin TEXT NOT NULL CHECK (origin IN ('local','rules','user')),
     model TEXT,
     change_note TEXT,
     created_by TEXT NOT NULL,
@@ -228,11 +228,11 @@ def audit(conn, migration_id: int | None, event_type: str, actor: str, detail: d
     )
 
 
-def _allow_openai_origin(conn) -> None:
+def _allow_local_origin(conn) -> None:
     row = conn.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'plan_versions'").fetchone()
-    if row is None or "'openai'" in row["sql"]:
+    if row is None or "'local'" in row["sql"]:
         return
-    new = row["sql"].replace("plan_versions", "plan_versions_new", 1).replace("('gemini',", "('openai','gemini',", 1)
+    new = row["sql"].replace("plan_versions", "plan_versions_new", 1).replace("origin IN (", "origin IN ('local',", 1)
     conn.execute("PRAGMA foreign_keys = OFF")
     try:
         with transaction(conn):
@@ -248,7 +248,7 @@ def _allow_openai_origin(conn) -> None:
 
 def init_schema(conn) -> None:
     conn.execute("PRAGMA journal_mode = WAL")
-    _allow_openai_origin(conn)
+    _allow_local_origin(conn)
     conn.executescript(SCHEMA)
     if "dataset_id" not in {r["name"] for r in conn.execute("PRAGMA table_info(migrations)")}:
         conn.execute("ALTER TABLE migrations ADD COLUMN dataset_id INTEGER REFERENCES datasets(id)")

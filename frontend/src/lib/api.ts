@@ -26,7 +26,7 @@ export type PlanVersion = {
   version: number
   content: PlanContent
   content_hash: string
-  origin: 'openai' | 'gemini' | 'rules' | 'user'
+  origin: string
   model: string | null
   change_note: string
   created_by: string
@@ -222,8 +222,8 @@ export type Profile = {
   date_format_matches: Record<string, number>
   examples: (string | number)[]
 }
-export type Planner = 'openai' | 'gemini' | 'rules'
-export type Config = { openai_configured: boolean; openai_model: string; gemini_configured: boolean; gemini_model: string; batch_size: number; max_source_records: number }
+export type Planner = 'local' | 'rules'
+export type Config = { batch_size: number; max_source_records: number }
 
 export class ApiError extends Error {
   code: string
