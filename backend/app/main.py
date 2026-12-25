@@ -16,12 +16,14 @@ from .errors import AppError, not_found
 from .schemas import (ActorOnly, ActorVersion, Answer, CreateMigration, Decision, EditPlan, Execute, ProposePlan, Rollback,
                       SelectSource, ValidateMappings)
 from .transforms import CATALOG, SUPPORTED_TYPES
+from .web import HEALTH_PATH, PasswordGate, Website, require_password_online
 
 Conn = Annotated[Connection, Depends(get_conn)]
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
+    require_password_online()
     conn = connect()
     try:
         seed.ensure_seeded(conn)
@@ -33,6 +35,7 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="DataFlow AI", version="1.0.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=config.cors_origins(), allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(PasswordGate)
 
 
 @app.exception_handler(AppError)
@@ -287,3 +290,12 @@ def history(conn: Conn, migration_id: int | None = None):
             f"""SELECT b.*, m.name AS migration_name FROM rollbacks b JOIN migrations m ON m.id = b.migration_id
                 {where} ORDER BY b.id DESC""", args)),
     }
+
+
+@app.get(HEALTH_PATH, include_in_schema=False)
+def health():
+    return {"status": "ok"}
+
+
+if config.WEBSITE_DIR.is_dir():
+    app.mount("/", Website(directory=config.WEBSITE_DIR, html=True))

@@ -10,6 +10,7 @@ MAX_SOURCE_RECORDS = 1000
 BATCH_SIZE = 50
 SOURCE_CSV = BACKEND_DIR / "data" / "source_customers.csv"
 SAMPLES_DIR = BACKEND_DIR / "data" / "samples"
+WEBSITE_DIR = BACKEND_DIR.parent / "frontend" / "dist"
 TARGET_CSV = BACKEND_DIR / "data" / "target_customers_existing.csv"
 
 
@@ -17,6 +18,14 @@ def db_path() -> Path:
     raw = os.getenv("DATAFLOW_DB_PATH") or "data/dataflow.db"
     path = Path(raw)
     return path if path.is_absolute() else BACKEND_DIR / path
+
+
+def app_password() -> str | None:
+    return (os.getenv("APP_PASSWORD") or "").strip() or None
+
+
+def is_hosted() -> bool:
+    return os.getenv("RENDER") == "true"
 
 
 def openai_api_key() -> str | None:

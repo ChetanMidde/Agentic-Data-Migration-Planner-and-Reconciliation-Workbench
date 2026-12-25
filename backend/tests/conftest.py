@@ -9,6 +9,7 @@ ACTOR = "Test Reviewer"
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setenv("DATAFLOW_DB_PATH", str(tmp_path / "test.db"))
+    monkeypatch.setenv("APP_PASSWORD", "")
     monkeypatch.setenv("OPENAI_API_KEY", "")
     monkeypatch.setenv("GEMINI_API_KEY", "")
     monkeypatch.setenv("GEMINI_MODEL", "main-model")

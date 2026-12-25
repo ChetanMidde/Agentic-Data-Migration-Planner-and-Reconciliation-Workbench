@@ -2,9 +2,9 @@
 
 DataFlow AI moves customer records from an old system into a new one, safely. An AI planner studies the old data and proposes how each field should be converted. A person reviews and approves that plan. Only then does the app move the data, check the result, and keep the option to undo it.
 
-It runs entirely on your own computer: a FastAPI and SQLite backend with a React and TypeScript interface.
+It runs on your own computer: a FastAPI and SQLite backend with a React and TypeScript interface.
 
-**Contents:** [The problem](#the-problem) · [How a migration works](#how-a-migration-works) · [One record, start to finish](#one-record-start-to-finish) · [Setup](#setup) · [Try it](#try-it) · [The ten pages](#the-ten-pages) · [Data](#data) · [Planners](#planners) · [Safety rules](#safety-rules) · [Architecture](#architecture) · [API](#api) · [Tests](#tests) · [Troubleshooting](#troubleshooting) · [Limits](#limits)
+**Contents:** [The problem](#the-problem) · [How a migration works](#how-a-migration-works) · [One record, start to finish](#one-record-start-to-finish) · [Setup](#setup) · [Try it](#try-it) · [The ten pages](#the-ten-pages) · [Data](#data) · [Planners](#planners) · [Safety rules](#safety-rules) · [Architecture](#architecture) · [API](#api) · [Put it online](#put-it-online) · [Tests](#tests) · [Troubleshooting](#troubleshooting) · [Limits](#limits)
 
 ## The problem
 
@@ -96,6 +96,7 @@ All settings are optional and go in `backend/.env`. Restart the backend after a 
 | `OPENAI_MODEL` | OpenAI model |
 | `DATAFLOW_DB_PATH` | Database location |
 | `CORS_ORIGINS` | Needed only if the interface is served from another address |
+| `APP_PASSWORD` | Asks every visitor for this password. Leave blank on your own machine. |
 
 `.env` holds secret keys. It is listed in `.gitignore`; do not share it or commit it. Without any key, the app works fully with the rule-based planner.
 
@@ -283,6 +284,7 @@ backend/
     execution.py     Dry run, execution, reconciliation, rollback
     seed.py          Loading and resetting data
     config.py        Settings from .env
+    web.py           Password check and serving the built interface
     agent/           Tools, ChatGPT and Gemini loops, rule-based planner
   data/              CSV files; the database is created here
   tests/
@@ -291,6 +293,8 @@ frontend/
     pages/           The ten pages
     components/      Shared parts, including the planning pop-up; ui/ holds shadcn/ui
     lib/             API client, shared state, background planning
+Dockerfile           Builds the interface and backend into one service
+render.yaml          Settings for hosting on Render
 ```
 
 ### Migration statuses
@@ -323,6 +327,21 @@ Interactive documentation is at http://localhost:8000/docs while the backend run
 | `POST /api/migrations/{id}/reconcile` | Compare expected and actual data |
 | `POST /api/migrations/{id}/rollback` | Undo |
 | `GET /api/history` | Audit history |
+
+## Put it online
+
+The included `render.yaml` runs the interface and backend as one service on [Render](https://render.com)'s free plan.
+
+1. Sign in to Render with GitHub.
+2. Select **New**, then **Blueprint**, and choose this repository.
+3. Enter an `APP_PASSWORD`. Use a long one; the app will not start online without it. The API keys are optional.
+4. Apply the blueprint and open the address Render gives you. The browser asks for a user name and password: enter any user name and your password.
+
+Things to know about the free plan:
+
+- **Data is temporary.** Migrations, uploads and history are lost whenever the service restarts, redeploys or sleeps. The samples are loaded again each time. Keeping data needs a paid service with a disk and `DATAFLOW_DB_PATH` pointing to it.
+- **It sleeps** after 15 minutes without visitors. The next visit takes about a minute.
+- **Everyone shares one workspace and one password.** Do not upload real customer data. If you add an API key, visitors with the password use your quota.
 
 ## Tests
 
@@ -367,4 +386,4 @@ To check the interface, run `npm run lint` and `npm run build` in `frontend`.
 - One source dataset at a time, with up to 1,000 records.
 - One fixed target table. The app does not connect to production or cloud databases.
 - Only the nine conversions above; no custom code.
-- There is no sign-in. *Acting as* is a name typed by the user, recorded for the audit history but not verified. Anyone who can open the app can use it, so run it only on your own machine.
+- There are no user accounts. *Acting as* is a name typed by the user, recorded for the audit history but not verified. `APP_PASSWORD` is one shared password for everyone.
